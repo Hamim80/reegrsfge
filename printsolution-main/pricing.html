@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="bn" translate="no" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রাইসিং | প্রিন্ট সলিউশন</title>
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+        }
+
+        .whatsapp-btn {
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2);
+        }
+
+        .service-card {
+            transition: all 0.5s;
+        }
+        .service-card:hover {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            transform: translateY(-0.5rem);
+        }
+
+        #mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Nav link underline animation */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #4f46e5, #f59e0b);
+            transition: width 0.3s ease;
+            border-radius: 999px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link-active::after {
+            width: 100%;
+        }
+
+        /* Floating WhatsApp button */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: float-pulse 2s ease-in-out infinite;
+        }
+        .float-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        @keyframes float-pulse {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 90px;
+            right: 28px;
+            z-index: 999;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(79, 70, 229, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            background: rgba(79, 70, 229, 1);
+        }
+
+        /* Navbar scroll effect */
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Page loading animation */
+        body {
+            opacity: 0;
+            animation: fadeInPage 0.5s ease forwards;
+        }
+        @keyframes fadeInPage {
+            to { opacity: 1; }
+        }
+
+        /* Pricing card animations */
+        .pricing-card {
+            position: relative;
+        }
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, transparent, rgba(79,70,229,0.1), transparent);
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Badge shimmer */
+        .badge-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .badge-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* Price pop animation */
+        .price-pop {
+            animation: pricePop 0.6s ease-out 0.3s both;
+        }
+        @keyframes pricePop {
+            0% { transform: scale(0.8); opacity: 0; }
+            60% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Check items stagger */
+        .check-item {
+            opacity: 0;
+            animation: slideInCheck 0.4s ease forwards;
+        }
+        .check-item:nth-child(1) { animation-delay: 0.5s; }
+        .check-item:nth-child(2) { animation-delay: 0.65s; }
+        .check-item:nth-child(3) { animation-delay: 0.8s; }
+        @keyframes slideInCheck {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Button shine on hover */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            .float-whatsapp {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+                bottom: 16px;
+                right: 16px;
+            }
+            .scroll-top {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+                bottom: 72px;
+                right: 18px;
+            }
+
+            /* Hero section mobile */
+            header.hero-pattern {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+            header h1 {
+                font-size: 1.75rem !important;
+                line-height: 1.2;
+                margin-bottom: 1rem;
+            }
+            header p {
+                font-size: 0.95rem !important;
+                margin-bottom: 1.5rem;
+            }
+            header a {
+                padding: 0.75rem 1.5rem !important;
+                font-size: 0.95rem !important;
+            }
+
+            /* Section padding mobile */
+            section {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+
+            /* Section headings mobile */
+            section h3 {
+                font-size: 1.25rem !important;
+            }
+
+            /* Service/gift cards mobile */
+            section .rounded-3xl {
+                padding: 1.25rem !important;
+                border-radius: 1rem !important;
+            }
+            section .rounded-3xl h4 {
+                font-size: 1.1rem !important;
+            }
+            section .rounded-3xl p {
+                font-size: 0.9rem !important;
+                margin-bottom: 0.75rem;
+            }
+
+            /* Icon boxes */
+            .w-16.h-16 {
+                width: 3rem !important;
+                height: 3rem !important;
+                margin-bottom: 1rem !important;
+            }
+            .w-16.h-16 svg {
+                width: 1.25rem !important;
+                height: 1.25rem !important;
+            }
+
+            /* Stats section mobile */
+            .bg-indigo-900 .text-3xl {
+                font-size: 1.5rem !important;
+            }
+
+            /* Footer mobile */
+            footer {
+                padding-top: 2rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+            footer h5 {
+                margin-bottom: 0.5rem !important;
+                font-size: 0.75rem !important;
+            }
+            footer .grid {
+                gap: 1.25rem !important;
+            }
+
+            /* Team cards mobile */
+            .w-32.h-32 {
+                width: 5rem !important;
+                height: 5rem !important;
+            }
+
+            /* Portfolio grid mobile */
+            .grid.grid-cols-2 {
+                gap: 0.5rem !important;
+            }
+
+            /* Client carousel mobile */
+            .client-logo-wrapper img {
+                width: 60px !important;
+                height: 60px !important;
+            }
+            .client-logo-wrapper {
+                gap: 1.5rem !important;
+                padding: 0 0.75rem !important;
+            }
+        }
+
+        @media (max-width: 380px) {
+            header h1 {
+                font-size: 1.5rem !important;
+            }
+            section h3 {
+                font-size: 1.15rem !important;
+            }
+        }
+
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Top Bar -->
+    <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white text-xs md:text-sm py-1.5 px-4 text-center font-medium">
+        ইভেন্ট প্রিন্টিংয়ে বিশেষ ছাড় পেতে আজই যোগাযোগ করুন!
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-2">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="Print Solution Logo"
+                        class="h-10 md:h-12 w-auto object-contain hover:scale-105 transition-transform duration-300">
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-gray-700">
+                    <a href="index.html" class="nav-link hover:text-indigo-600 transition">হোম</a>
+                    <a href="services.html" class="nav-link hover:text-indigo-600 transition">সার্ভিসসমূহ</a>
+                    <a href="corporate-gifts.html" class="nav-link hover:text-indigo-600 transition">কর্পোরেট গিফট</a>
+                    <a href="pricing.html" class="nav-link nav-link-active text-indigo-600 font-bold">প্রাইসিং</a>
+                    <a href="team.html" class="nav-link hover:text-indigo-600 transition">আমাদের টিম</a>
+                    <a href="portfolio.html" class="nav-link hover:text-indigo-600 transition">আমাদের কাজ</a>
+                    <a href="https://wa.me/8801861910914?text=হ্যালো,%20প্রিন্ট%20সলিউশন%20থেকে%20অর্ডার%20করতে%20চাই"
+                        target="_blank"
+                        class="bg-blue-600 text-white px-5 py-1.5 rounded-full font-bold whatsapp-btn">অর্ডার করুন</a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="menu-btn" class="lg:hidden text-gray-700 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobile-menu" class="fixed inset-y-0 left-0 z-50 w-64 max-w-[80%] bg-white shadow-2xl lg:hidden">
+        <div class="p-5">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center">
+                    <img src="logo.png" alt="Print Solution Logo" class="h-8 w-auto object-contain">
+                </div>
+                <button id="close-btn" class="text-gray-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex flex-col space-y-4 text-base font-medium">
+                <a href="index.html" class="nav-link hover:text-indigo-600 transition">হোম</a>
+                <a href="services.html" class="nav-link hover:text-indigo-600 transition">সার্ভিসসমূহ</a>
+                <a href="corporate-gifts.html" class="nav-link hover:text-indigo-600 transition">কর্পোরেট গিফট</a>
+                <a href="pricing.html" class="text-indigo-600 font-bold">প্রাইসিং</a>
+                <a href="team.html" class="nav-link hover:text-indigo-600 transition">আমাদের টিম</a>
+                <a href="portfolio.html" class="nav-link hover:text-indigo-600 transition">আমাদের কাজ</a>
+                <a href="https://wa.me/8801861910914?text=হ্যালো,%20প্রিন্ট%20সলিউশন%20থেকে%20অর্ডার%20করতে%20চাই"
+                    target="_blank"
+                    class="bg-blue-600 text-white py-2 px-5 rounded-full text-center font-bold whatsapp-btn mt-4">অর্ডার
+                    করুন</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backdrop -->
+    <div id="backdrop" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
+
+    <section class="py-16 md:py-20 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-600 border border-indigo-100/50 uppercase tracking-widest mb-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                    প্রাইসিং
+                </span>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">আমাদের প্যাকেজ</h3>
+                <p class="text-gray-500 mt-2 max-w-lg mx-auto">সেরা কোয়ালিটি, সাশ্রয়ী মূল্যে</p>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-indigo-500 to-amber-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto px-1 sm:px-0">
+                <!-- Visiting Card Package -->
+                <div class="pricing-card bg-white border-2 border-indigo-500 rounded-3xl p-8 shadow-[0_20px_50px_rgba(8,_112,_184,_0.15)] transition-all duration-500 relative flex flex-col transform hover:-translate-y-3 hover:shadow-[0_30px_60px_rgba(79,70,229,0.2)]" data-aos="fade-up" data-aos-delay="0">
+                    <div class="badge-shimmer absolute top-0 right-8 transform -translate-y-1/2 bg-amber-400 text-indigo-900 font-bold px-5 py-1.5 rounded-full text-sm shadow-md">হট ডিল</div>
+                    <h4 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">ভিজিটিং কার্ড</h4>
+                    <p class="text-gray-500 mb-6">প্রিমিয়াম কোয়ালিটি ভিজিটিং কার্ড</p>
+                    <div class="mb-4 md:mb-6 price-pop">
+                        <span class="text-5xl font-extrabold text-indigo-600">৳১০০০</span>
+                    </div>
+                    <ul class="space-y-3 md:space-y-4 mb-6 md:mb-8 flex-1">
+                        <li class="check-item flex items-center text-gray-700 text-lg"><svg class="w-6 h-6 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <b>১০০০ পিস</b>&nbsp;ভিজিটিং কার্ড</li>
+                        <li class="check-item flex items-center text-gray-700 text-lg"><svg class="w-6 h-6 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> প্রিমিয়াম ফিনিশ</li>
+                        <li class="check-item flex items-center text-gray-700 text-lg"><svg class="w-6 h-6 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> বেস্ট কোয়ালিটি পেপার</li>
+                    </ul>
+                    <a href="https://wa.me/8801861910914?text=হ্যালো,%20আমি%20১০০০%20পিস%20ভিজিটিং%20কার্ড%20অর্ডার%20করতে%20চাই" target="_blank" class="btn-shine block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 text-lg rounded-xl transition-colors shadow-lg shadow-indigo-500/30">অর্ডার করুন</a>
+                </div>
+
+                <!-- Custom Printing Package -->
+                <div class="pricing-card bg-gray-50 border border-gray-200 rounded-3xl p-8 hover:shadow-[0_20px_50px_rgba(8,_112,_184,_0.07)] transition-all duration-500 relative flex flex-col transform hover:-translate-y-3 hover:shadow-[0_30px_60px_rgba(0,0,0,0.08)]" data-aos="fade-up" data-aos-delay="150">
+                    <h4 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">কাস্টম প্রিন্টিং</h4>
+                    <p class="text-gray-500 mb-6">যেকোনো ধরনের প্রিন্টিং সলিউশন</p>
+                    <div class="mb-6 mt-1 price-pop">
+                        <span class="text-4xl font-extrabold text-gray-800">আলোচনা সাপেক্ষে</span>
+                    </div>
+                    <ul class="space-y-3 md:space-y-4 mb-6 md:mb-8 flex-1 mt-2">
+                        <li class="check-item flex items-center text-gray-700 text-lg"><svg class="w-6 h-6 text-amber-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <b>আইডি কার্ড</b> ও <b>সার্টিফিকেট</b></li>
+                        <li class="check-item flex items-center text-gray-700 text-lg"><svg class="w-6 h-6 text-amber-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> যেকোনো সাইজের <b>পেপার প্রিন্টিং</b></li>
+                        <li class="check-item flex items-center text-gray-700 text-lg"><svg class="w-6 h-6 text-amber-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> কাস্টম ডিজাইন সাপোর্ট</li>
+                    </ul>
+                    <a href="https://wa.me/8801861910914?text=হ্যালো,%20আমি%20কাস্টম%20প্রিন্টিং%20(আইডি%20কার্ড/%20সার্টিফিকেট)%20নিয়ে%20কথা%20বলতে%20চাই" target="_blank" class="btn-shine block w-full text-center bg-gray-800 hover:bg-gray-900 text-white font-bold py-4 text-lg rounded-xl transition-colors shadow-lg shadow-gray-500/30">হোয়াটসঅ্যাপে কথা বলুন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-indigo-900 py-12 md:py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center relative z-10">
+            <div data-aos="zoom-in" data-aos-delay="0">
+                <p class="text-3xl md:text-4xl font-extrabold text-amber-400 mb-1 md:mb-2"><span class="counter" data-target="10">0</span>+
+                </p>
+                <p class="text-indigo-100 font-medium text-sm md:text-base">রেগুলার ক্লায়েন্ট</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="100">
+                <p class="text-3xl md:text-4xl font-extrabold text-amber-400 mb-1 md:mb-2"><span class="counter" data-target="48">0</span>
+                    ঘণ্টা</p>
+                <p class="text-indigo-100 font-medium text-sm md:text-base">এক্সপ্রেস ডেলিভারি</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="200">
+                <p class="text-3xl md:text-4xl font-extrabold text-amber-400 mb-1 md:mb-2">সেরা মান</p>
+                <p class="text-indigo-100 font-medium text-sm md:text-base">আধুনিক মেশিনারি</p>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="300">
+                <p class="text-3xl md:text-4xl font-extrabold text-amber-400 mb-1 md:mb-2">সুপার সাপোর্ট</p>
+                <p class="text-indigo-100 font-medium text-sm md:text-base">সার্বক্ষণিক যোগাযোগ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 pt-12 pb-6 border-t">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h5 class="font-bold text-blue-900 mb-4 uppercase tracking-wider text-sm">সার্ভিসসমূহ</h5>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><a href="services.html" class="hover:text-blue-600">বিজনেস কার্ড</a></li>
+                        <li><a href="services.html" class="hover:text-blue-600">আইডি কার্ড প্রিন্ট</a></li>
+                        <li><a href="services.html" class="hover:text-blue-600">কাস্টম ডায়েরি</a></li>
+                        <li><a href="services.html" class="hover:text-blue-600">মগ ও টি-শার্ট</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-blue-900 mb-4 uppercase tracking-wider text-sm">কোম্পানি</h5>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-blue-600">আমাদের সম্পর্কে</a></li>
+                        <li><a href="#" class="hover:text-blue-600">যোগাযোগ</a></li>
+                        <li><a href="portfolio.html" class="hover:text-blue-600">গ্যালারি</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-blue-900 mb-4 uppercase tracking-wider text-sm">সাহায্য</h5>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-blue-600">কিভাবে অর্ডার করবেন?</a></li>
+                        <li><a href="#" class="hover:text-blue-600">পেমেন্ট মেথড</a></li>
+                        <li><a href="#" class="hover:text-blue-600">ডেলিভারি পলিসি</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-blue-900 mb-4 uppercase tracking-wider text-sm">যোগাযোগ</h5>
+                    <p class="text-sm text-gray-600 mb-2"><a href="tel:01861910914" class="hover:text-blue-600">📞
+                            01861910914</a></p>
+                    <p class="text-sm text-gray-600 mb-2"><a href="https://wa.me/8801861910914" target="_blank"
+                            class="hover:text-green-600 font-semibold">📱 WhatsApp: 01861910914</a></p>
+                    <p class="text-sm text-gray-600 mb-4">📍 ঢাকা, বাংলাদেশ</p>
+                    <div class="flex space-x-3">
+                        <a href="https://www.facebook.com/printsolutionfb24"
+                            class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/printsolution.24/"
+                            class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center text-white text-sm"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t pt-6 text-center text-xs md:text-sm text-gray-400">
+                © ২০২৬ প্রিন্ট সলিউশন ডট কম। সকল স্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/8801861910914?text=হ্যালো,%20প্রিন্ট%20সলিউশন%20থেকে%20অর্ডার%20করতে%20চাই" target="_blank" class="float-whatsapp" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0})">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript for Sidebar and Effects -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS Initialization
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 100;
+
+        const startCounters = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 15);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        };
+        const observer = new IntersectionObserver(startCounters, { threshold: 0.1 });
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const backdrop = document.getElementById('backdrop');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            backdrop.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            backdrop.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        backdrop.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            backdrop.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Navbar scroll shadow & scroll-to-top visibility
+        const nav = document.querySelector('nav');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+                scrollTopBtn.classList.add('visible');
+            } else {
+                nav.classList.remove('scrolled');
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
